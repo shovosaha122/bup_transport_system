@@ -1,0 +1,76 @@
+/* ==========================================
+   BUP TRANSPORT SYSTEM - PUBLIC UI THEME
+   For Student, Faculty, Staff Users
+   ========================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: #e9f1ff;
+}
+
+.topbar {
+    background: #003e80;
+    padding: 15px 30px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar img {
+    height: 40px;
+}
+
+.topbar a {
+    color: #ffcb77;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.container {
+    width: 90%;
+    margin: 35px auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+h2 {
+    color: #003e80;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+table th, table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+table th {
+    background: #003e80;
+    color: white;
+}
+
+button, .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: #003e80;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover, .btn:hover {
+    background: #00264d;
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - BUP Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans">
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <span class="text-lg font-bold text-emerald-800 tracking-tight flex items-center gap-2">
+                BUP Library <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider" th:text="${user.role}">Role</span>
+            </span>
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-medium text-slate-600" th:text="'Welcome, ' + ${user.name}">User</span>
+                <a href="/logout" class="text-xs font-semibold text-slate-400 hover:text-rose-600 transition-colors border border-slate-200 px-3 py-1.5 rounded-xl">Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60">
+                <h2 class="text-lg font-bold mb-4">Search University Catalog</h2>
+                <form th:action="@{/student-dashboard}" method="GET" class="flex gap-2">
+                    <input type="text" name="search" placeholder="Look up title, author, category..." class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm bg-slate-50">
+                    <button type="submit" class="bg-slate-950 hover:bg-slate-900 text-white font-semibold px-6 rounded-xl text-sm transition-colors shadow">Search</button>
+                </form>
+            </div>
+
+            <h2 class="text-xl font-bold tracking-tight text-slate-800">Books Collection</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div th:each="book : ${books}" class="bg-white rounded-2xl shadow-sm border border-slate-200/60 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600" th:text="${book.category}">Category</span>
+                            <span th:if="${book.availableCopies > 0}" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Available</span>
+                            <span th:if="${book.availableCopies == 0}" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Out of Stock</span>
+                        </div>
+                        <h3 class="font-bold text-base text-slate-900 mb-0.5" th:text="${book.title}">Title</h3>
+                        <p class="text-xs text-slate-500 mb-4" th:text="'By ' + ${book.author}">Author</p>
+                        
+                        <div class="bg-slate-50 p-3 rounded-xl space-y-1 text-xs font-medium text-slate-600">
+                            <div class="flex justify-between"><span>ISBN:</span><span class="font-mono text-slate-900" th:text="${book.isbn}"></span></div>
+                            <div class="flex justify-between"><span>Location:</span><span class="text-slate-900" th:text="${book.shelfLocation}"></span></div>
+                            <div class="flex justify-between"><span>Inventory:</span><span class="text-slate-900 font-bold" th:text="${book.availableCopies} + ' / ' + ${book.totalCopies}"></span></div>
+                        </div>
+                    </div>
+                    <form th:action="@{/borrow/{id}(id=${book.bookId})}" method="POST">
+                        <button type="submit" th:disabled="${book.availableCopies == 0}" class="w-full mt-4 font-bold py-2.5 rounded-xl text-xs transition-all block text-center uppercase tracking-wider" th:classappend="${book.availableCopies > 0} ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-slate-100 text-slate-400 cursor-not-allowed'">Borrow</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-xl">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400 mb-1">Your Metrics</h3>
+                <h2 class="text-2xl font-black mb-4">Borrowing Allowance</h2>
+                <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                    <span class="text-sm text-slate-300">Active Allocations</span>
+                    <span class="text-2xl font-bold" th:text="${myBorrowings.size()} + ' / ' + ${user.maxBooksAllowed}">0/3</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60">
+                <h3 class="font-bold text-slate-800 mb-4">My Return Records</h3>
+                <div class="space-y-3">
+                    <div th:each="b : ${myBorrowings}" class="border border-slate-100 p-3 rounded-xl flex items-center justify-between text-xs">
+                        <div>
+                            <p class="font-bold text-slate-900" th:text="${b.book.title}">Book Title</p>
+                            <p class="text-slate-400 mt-0.5" th:text="'Due: ' + ${b.dueDate}"></p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full font-bold uppercase text-[10px]" th:classappend="${b.status == 'BORROWED'} ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-500'" th:text="${b.status}">Status</span>
+                    </div>
+                    <p th:if="${myBorrowings.empty}" class="text-xs text-slate-400 text-center py-4">No logged transaction statements found.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

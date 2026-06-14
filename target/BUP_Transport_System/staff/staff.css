@@ -1,0 +1,57 @@
+/* STAFF THEME */
+
+body {
+    background: #eef2f3;
+    font-family: "Roboto", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.staff-topbar {
+    background: #1a73e8;
+    padding: 15px 30px;
+    color: white;
+    font-size: 22px;
+}
+
+.staff-container {
+    width: 85%;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.staff-title {
+    font-size: 26px;
+    color: #1a73e8;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* GRID CARDS */
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.staff-card {
+    background: #f5f7fa;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    color: #2e2e2e;
+    font-weight: bold;
+    text-decoration: none;
+    border: 2px solid #dcdfe3;
+    transition: 0.3s;
+}
+
+.staff-card:hover {
+    transform: scale(1.04);
+    border-color: #1a73e8;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+

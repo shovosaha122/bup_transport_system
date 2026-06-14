@@ -1,0 +1,80 @@
+/* Full Page Setup */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4fdf8;
+}
+
+/* Top Bar */
+.topbar {
+    background: #006a4e;
+    padding: 14px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.topbar h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.top-logo {
+    height: 45px;
+    margin-right: 10px;
+}
+
+/* Logout Button */
+.logout-btn {
+    color: #fff;
+    background: #c62828;
+    padding: 7px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-left: 12px;
+    font-weight: bold;
+}
+.logout-btn:hover {
+    background: #ff3d3d;
+}
+
+/* Dashboard Section */
+.dashboard-container {
+    text-align: center;
+    padding: 30px;
+}
+
+.dashboard-container h3 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #006a4e;
+    font-weight: bold;
+}
+
+/* Grid Layout */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 25px;
+    padding: 0 40px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 30px 15px;
+    text-decoration: none;
+    color: #006a4e;
+    border-radius: 10px;
+    box-shadow: 0px 5px 18px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.card:hover {
+    background: #006a4e;
+    color: white;
+    transform: translateY(-7px);
+}

@@ -1,0 +1,127 @@
+/* Full-page background with BUP campus image */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('bup_campus2.jpg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+}
+
+
+/* Optional dark overlay for better readability */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* semi-transparent dark overlay */
+    z-index: 0;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    z-index: 1; /* bring login card above overlay */
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.95); /* slightly transparent white */
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+/* --- NEW BACK BUTTON STYLES --- */
+.back-button {
+    /* Uses a standard secondary gray color */
+    background-color: #6c757d; 
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none; /* Removes underline from link */
+    font-weight: 500;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #5a6268; /* Darker gray on hover */
+}
+/* ------------------------------- */
+
+.logo {
+    width: 80px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #006a4e;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #006a4e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #038c6e;
+}
+
+.error {
+    margin-top: 10px;
+    color: red;
+    font-weight: bold;
+}
+
+/* Password toggle icon */
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #555;
+}

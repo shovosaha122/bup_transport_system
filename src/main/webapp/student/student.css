@@ -1,0 +1,58 @@
+/* STUDENT THEME */
+
+body {
+    background: linear-gradient(135deg, #00b4d8, #0077b6);
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+.student-container {
+    width: 85%;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 30px;
+    border-radius: 18px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.student-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #dff9fb;
+}
+
+.student-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.student-card {
+    background: #03045e;
+    color: #caf0f8;
+    padding: 25px;
+    border-radius: 14px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.student-card:hover {
+    background: #023e8a;
+    transform: scale(1.05);
+}
+
+/* Logout Button */
+.logout-btn {
+    background: #ff4757;
+    padding: 8px 15px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    float: right;
+}

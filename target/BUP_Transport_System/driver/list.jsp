@@ -1,0 +1,299 @@
+<%@ page import="java.util.List" %>
+<%@ page import="models.Driver" %>
+<%
+    List<Driver> drivers = (List<Driver>) request.getAttribute("drivers");
+    if (drivers == null) {
+        drivers = java.util.Collections.emptyList();
+    }
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver List</title>
+    <style>
+        /* ------------------------------------- */
+        /* START: ADMIN DASHBOARD STYLES APPLIED */
+        /* ------------------------------------- */
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff; /* Default text color is white for dark background */
+
+            /* Admin Dashboard Background Gradient */
+            background: linear-gradient(135deg, #003d2e 0%, #008f66 50%, #00c98d 100%);
+            position: relative; 
+        }
+        
+        /* Soft Dark Overlay for Text Readability/Aesthetic */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(3px);
+            z-index: 0;
+        }
+
+        /* Wrapper for all content (above fixed overlay) */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            width: 100%;
+            max-width: 950px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            color: #eaffe3; /* Light green/white color for title */
+            margin-bottom: 20px;
+            border-bottom: 3px solid #00c98d; /* Bright green underline */
+            padding-bottom: 10px;
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            text-shadow: 0 0 8px rgba(0, 255, 153, 0.5);
+        }
+        
+        /* Container for controls (buttons + search) */
+        .header-controls {
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            padding: 0 10px; /* Added padding for edge buffer */
+        }
+
+        .action-links {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px; /* Increased margin */
+        }
+
+        a {
+            text-decoration: none;
+            transition: color 0.3s, background-color 0.3s;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 7px; /* Consistent border radius */
+            display: inline-block;
+        }
+        
+        .add-new-button {
+            background-color: #00c98d; /* Bright green color from gradient */
+            color: #003d2e; /* Dark green text */
+        }
+
+        .add-new-button:hover {
+            background-color: #00e09d;
+            box-shadow: 0 4px 10px rgba(0, 201, 141, 0.4);
+        }
+
+        .back-button {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .back-button:hover {
+            background-color: #5a6268;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            max-width: 900px;
+            border-collapse: collapse;
+            margin-top: 10px;
+            
+            /* Glass/Frosted effect */
+            background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.4); /* Darker header */
+            color: #eaffe3;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            vertical-align: middle;
+            color: #fff; /* White text for data rows */
+            background: transparent;
+        }
+
+        /* Removed alternating row background since table is semi-transparent */
+        /* tr:nth-child(even) { background-color: transparent; } */
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        td a {
+            padding: 0;
+            margin: 0 5px;
+            font-weight: 500;
+            background: none;
+            color: #00c98d; /* Bright link color */
+        }
+
+        td a:hover {
+             text-decoration: underline;
+             background: none;
+        }
+
+        .delete-link {
+            color: #ff6666; /* Softer red for dark background */
+        }
+        .delete-link:hover {
+            color: #ff3333;
+        }
+        
+        /* Search Input Styling */
+        #driverSearch {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        /* ------------------------------------- */
+        /* END: ADMIN DASHBOARD STYLES APPLIED */
+        /* ------------------------------------- */
+
+    </style>
+    <title>Driver List</title>
+</head>
+<body>
+
+<div class="content-wrapper">
+<%
+    String message = (String) session.getAttribute("message");
+    if (message != null) {
+%>
+    <div class="message-box">
+        <%= message %>
+    </div>
+<%
+        session.removeAttribute("message");
+    }
+%>
+<h2>Driver List</h2>
+
+<div class="header-controls">
+    <div class="action-links">
+        <a href="${pageContext.request.contextPath}/driver?action=new"class="add-new-button">Add New Driver</a>
+        <a href="javascript:history.back()" class="back-button">Back</a>
+    </div>
+    
+    <input type="text" id="driverSearch" onkeyup="filterTable()" placeholder="Filter by Name, Phone, or License Number...">
+</div>
+<table border="0" cellpadding="0" id="driverTable">
+    <thead>
+        <tr>
+            <th>ID</th><th>Name</th><th>Phone</th><th>Email</th>
+            <th>Join Date</th><th>License</th><th>Expiry</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    <% if (!drivers.isEmpty()) { %>
+        <% for(Driver d : drivers) { %>
+        <tr class="data-row">
+            <td><%= d.getDriver_id() %></td>
+            <td><%= d.getName() %></td>
+            <td><%= d.getPhone() %></td>
+            <td><%= d.getEmail() %></td>
+            <td><%= d.getJoin_date() %></td>
+            <td><%= d.getLicense_number() %></td>
+            <td><%= d.getExpiry_date() %></td>
+            <td>
+                <a href="${pageContext.request.contextPath}/driver?action=edit&id=<%= d.getDriver_id() %>">Edit</a> |
+                <a href="${pageContext.request.contextPath}/driver?action=delete&id=<%= d.getDriver_id() %>" class="delete-link" onclick="return confirm('Are you sure you want to delete driver <%= d.getName() %>?');">Delete</a>
+            </td>
+        </tr>
+        <% } %>
+    <% } else { %>
+        <tr class="no-data-row">
+            <td colspan="8" style="text-align: center; padding: 20px; color: #fff;">
+                No drivers found.
+            </td>
+        </tr>
+    <% } %>
+    </tbody>
+</table>
+
+<script>
+    function filterTable() {
+        let input = document.getElementById("driverSearch");
+        let filter = input.value.toUpperCase();
+        let table = document.getElementById("driverTable");
+        
+        let tbody = table.getElementsByTagName("tbody")[0]; 
+        if (!tbody) return; 
+        
+        let tr = tbody.getElementsByTagName("tr");
+        
+        for (let i = 0; i < tr.length; i++) {
+            let row = tr[i];
+            
+            if (row.classList.contains('no-data-row')) {
+                row.style.display = "none";
+                continue;
+            }
+
+            let tds = row.getElementsByTagName("td");
+            let rowContainsFilter = false;
+
+            if (tds.length === 8) {
+                // Check columns: 0 (ID), 1 (Name), 2 (Phone), 5 (License)
+                if (tds[0].textContent.toUpperCase().indexOf(filter) > -1 || 
+                    tds[1].textContent.toUpperCase().indexOf(filter) > -1 || 
+                    tds[2].textContent.toUpperCase().indexOf(filter) > -1 || 
+                    tds[5].textContent.toUpperCase().indexOf(filter) > -1)  
+                {
+                    rowContainsFilter = true;
+                }
+            }
+
+            if (rowContainsFilter) {
+                row.style.display = ""; 
+            } else {
+                row.style.display = "none"; 
+            }
+        }
+        
+        let noDataRow = table.querySelector('.no-data-row');
+        if (noDataRow) {
+             noDataRow.style.display = "none";
+        }
+    }
+</script>
+</div>
+</body>
+</html>
